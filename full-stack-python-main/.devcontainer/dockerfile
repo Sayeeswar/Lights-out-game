@@ -1,0 +1,27 @@
+# Use official Python 3.12 image
+FROM python:3.12-slim
+
+# Install basic tools
+RUN apt-get update && apt-get install -y \
+    git \
+    curl \
+    build-essential \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set working directory inside container
+WORKDIR /workspace
+
+# Copy requirements and install dependencies
+COPY ../requirements.txt .
+RUN pip install --upgrade pip
+RUN pip install -r requirements.txt
+
+# Forward Reflex dev port (default 8000)
+EXPOSE 8000
+
+# Optional: install Node.js if needed for frontend assets
+# RUN curl -fsSL https://deb.nodesource.com/setup_20.x | bash -
+# RUN apt-get install -y nodejs
+
+# Default command when container starts
+CMD ["bash"]
